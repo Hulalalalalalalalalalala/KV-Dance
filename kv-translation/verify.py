@@ -37,8 +37,16 @@ def verify():
         for candidate in (None, translator):
             _, timing = greedy(source, target, prefix, candidate, 3)
             assert 0 <= timing["generated_tokens"] <= 3
+        target.generation_config.eos_token_id = []
+        forward_calls = []
+        with target.register_forward_hook(lambda *args: forward_calls.append(1)):
+            tokens, timing = greedy(source, target, prefix, translator, 1)
+        assert len(tokens) == len(forward_calls) == 1 and timing["truncated"]
+        assert 0 < timing["ttft_s"] <= timing["elapsed_s"]
         _, expected = ticket_task(0, "dev")
         assert requested_update(parse_action(json.dumps(expected)), expected)
+        duplicate = '{"tool":"set_owner",' + json.dumps(expected)[1:]
+        assert parse_action(duplicate) is None
         assert not requested_update(None, expected)
         print(json.dumps({"check": "passed", "native_cache": result,
                           "optimizer_steps": stats["optimizer_steps"]}, indent=2))

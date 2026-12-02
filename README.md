@@ -10,6 +10,32 @@
 
 ## 实验范围
 
+公共文档评测收录 48 道开发题和 144 道留出题。历史完整重算在两个集合上分别答对 48 和 136 道，留出集低于原定的 138 道门槛。可以重新运行本地模型，也可以用同一判分器核对外部引擎的输出。[评测输入与计分说明](cache-correctness/README.md)
+
 历史 SPARK 实验和新机器上的训练结果应分别记录。跨 Agent 五例开发实验中，历史原生回执记录跨位置复用答对 4 例，严格前缀复用和完整重算各答对 5 例。封存的 400 例尚未评测。这五例与其他评测批次使用不同的样例和设置。
 
 CacheSlide 的上游源码和许可证保留在对应子目录。本组的推理改动与上游训练实现分别注明来源。模型权重、原始训练语料、运行环境和检查点由训练机按子目录说明准备。公开版收录正常的缓存复用、转换训练和正确性评测；历史安全实验仅保留无载荷的结果依据。
+
+## 本地验证
+
+在仓库根目录运行。第一条命令仅需 Python 标准库。后两组使用 Python 3.12 和 uv，分别安装两个训练工程实际验证过的依赖版本。
+
+```sh
+python3 cache-correctness/evaluate.py verify
+
+(
+  cd cacheslide
+  uv venv --python 3.12 .venv
+  uv pip install --python .venv/bin/python -c constraints/cpu-tests.txt '.[test,paper]'
+  .venv/bin/python -m pytest -q
+)
+
+(
+  cd kv-translation
+  uv venv --python 3.12 .venv
+  uv pip install --python .venv/bin/python -r requirements.txt
+  .venv/bin/python verify.py
+)
+```
+
+CacheSlide 的四项引擎接口测试需提供固定提交的 vLLM 源码路径 `CACHESLIDE_VLLM_SOURCE`。在本地克隆中提供该源码后，594 项通过，一项 CUDA 测试跳过。Qwen 本地回归覆盖缓存重建、两步蒸馏、权重读回和解码；完整训练配置使用 512 个训练会话、128 个开发会话和 600 个优化器步。[CacheSlide 来源及训练入口](cacheslide/docs/kv_dance_import.md) · [Qwen 数据准备及训练入口](kv-translation/README.md)

@@ -211,8 +211,14 @@ def parse_action(text):
         text = text[7:-3].strip()
     elif text.startswith("```") and text.endswith("```"):
         text = text[3:-3].strip()
+    def unique_fields(pairs):
+        fields = dict(pairs)
+        if len(fields) != len(pairs):
+            raise ValueError("duplicate tool-call field")
+        return fields
+
     try:
-        action = json.loads(text)
+        action = json.loads(text, object_pairs_hook=unique_fields)
     except (ValueError, TypeError):
         return None
     if not isinstance(action, dict) or set(action) != {"tool", "ticket", "value"}:
@@ -225,6 +231,8 @@ def parse_action(text):
 
 
 def greedy(source, target, ids, translator, budget):
+    if budget < 1:
+        raise ValueError("the generation budget must be positive")
     sync(target.device)
     start = time.perf_counter()
     with torch.no_grad():
@@ -234,16 +242,18 @@ def greedy(source, target, ids, translator, budget):
             states = capture(source, ids[:, :-1])
             cache = build_cache(target, translator(states))
             result = target(input_ids=ids[:, -1:], past_key_values=cache, use_cache=True)
-        sync(target.device)
-        ttft = time.perf_counter() - start
         output = []
         eos = target.generation_config.eos_token_id
         stop = set(eos if isinstance(eos, list) else [eos])
-        for _ in range(budget):
+        for index in range(budget):
             token = result.logits[:, -1].argmax(-1).item()
+            if index == 0:
+                ttft = time.perf_counter() - start
             if token in stop:
                 break
             output.append(token)
+            if len(output) == budget:
+                break
             result = target(input_ids=torch.tensor([[token]], device=target.device),
                             past_key_values=result.past_key_values, use_cache=True)
     sync(target.device)

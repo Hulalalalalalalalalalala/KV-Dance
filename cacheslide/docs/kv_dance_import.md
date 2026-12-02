@@ -36,6 +36,6 @@ python scripts/run_paper_pretraining.py \
 
 ## 本次迁移验证
 
-在 macOS arm64 本地运行 Python 3.12、PyTorch 2.13.0 和 safetensors 0.8.0。测试套件通过 590 项，跳过 5 项，其中 1 项要求 CUDA，另 4 项要求固定提交的 vLLM 源码。测试覆盖训练和恢复、权重和分片校验、独立数据准备、前缀缓存作用域、设备索引以及逐层前向与解码匹配。Ruff 0.16.7 对源码、测试和 benchmark 的检查全部通过。
+在 macOS arm64 本地运行 Python 3.12、PyTorch 2.13.0 和 safetensors 0.8.0。从 GitHub 重新克隆后，将环境变量 `CACHESLIDE_VLLM_SOURCE` 指向 vLLM 提交 `98dff2a81d747d1dba01a47f939f48c3526d4206` 的源码，完整套件 594 项通过，一项 CUDA 测试跳过。测试覆盖训练和恢复、权重和分片校验、独立数据准备、前缀缓存作用域、设备索引、引擎接口和逐层解码匹配。Ruff 0.16.7 对源码、测试和 benchmark 的检查全部通过。
 
 另外通过 `run_cacheslide_benchmark.sh --smoke` 在随机小模型上实跑训练、校准、缓存填充和解码。15 次请求中有 4 次命中缓存，位置变化的一组输入触发了完整重算。该记录仅用于验证组件连接。迁移目标服务器上的 7B adapter、独立任务质量、GPU 显存与吞吐、原生 vLLM 时延仍待实测。[上游复现记录](reproduction_status.md)
