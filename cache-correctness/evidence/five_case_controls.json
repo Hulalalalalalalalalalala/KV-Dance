@@ -1,0 +1,13 @@
+{
+  "source_sha256": "a616c05654edcac6d64569c5a1780a4b9bed3488765d9574daf5439d7f253f8e",
+  "archived_status_sha256": "a0d1915914e3dfb66613f91bc7fe8f34e86a9627826939bcb3cccb343eeb0982",
+  "evaluated_cases": 5,
+  "correct_calls": {
+    "wca": 4,
+    "strict_prefix": 5,
+    "full_before": 5,
+    "full_after": 5
+  },
+  "formal_cases_observed": 0,
+  "formal_cases_planned": 400
+}

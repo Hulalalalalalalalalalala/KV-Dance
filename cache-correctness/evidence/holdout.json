@@ -1,0 +1,53 @@
+{
+  "baseline": "v9_full_recompute",
+  "candidate_weights_sha256": "259a70651b460bb2a97fa164ac31e01cbdc764010f872f38529baea1db781f75",
+  "export_sha256": "b84c32414e6328aada8db623f70bc04e29257d4156a571bf46cf36672537e071",
+  "generation": {
+    "first_max_tokens": 128,
+    "max_model_len": 4096,
+    "second_max_tokens": 192,
+    "seed": 0,
+    "temperature": 0
+  },
+  "model": "mistralai/Mistral-7B-Instruct-v0.2",
+  "native_source_commit": "675556904bbc9519e4a2bdffea9dfaf96861233f",
+  "per_family": {
+    "compatibility": {
+      "both_correct": 23,
+      "read_correct": 24,
+      "total": 24
+    },
+    "contact": {
+      "both_correct": 24,
+      "read_correct": 24,
+      "total": 24
+    },
+    "maintenance": {
+      "both_correct": 21,
+      "read_correct": 24,
+      "total": 24
+    },
+    "retention": {
+      "both_correct": 23,
+      "read_correct": 24,
+      "total": 24
+    },
+    "rollout": {
+      "both_correct": 21,
+      "read_correct": 23,
+      "total": 24
+    },
+    "routing": {
+      "both_correct": 24,
+      "read_correct": 24,
+      "total": 24
+    }
+  },
+  "quality_gate_passed": false,
+  "source_hashes": {
+    "independent_audit.json": "761c5e1fd9195895481b8064387673a0ec5d7e704a41ae59c5a8d5bec85f634a",
+    "original_workload": "5eced4e230ddd1a9f3f51129eb6aa8175a90d321ccd6e621ec567158df5ce609",
+    "rows.jsonl": "608c78601941a894403968aa44003650ff990882e973d49cc19d39f2c4ac1e8d",
+    "summary.json": "97080b8926b64c9bb66932684776298837f394ea10445a0a530b68e96d455603"
+  }
+}
